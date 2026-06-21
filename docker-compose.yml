@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  secure-p2p-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: secure-p2p-app
+    ports:
+      - "80:80"
+      - "8080:8080"
+    restart: unless-stopped

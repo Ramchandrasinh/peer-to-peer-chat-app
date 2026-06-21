@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P2P Encrypted Chat</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Visual Stylesheet -->
+    <link rel="stylesheet" href="./src/css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Floating State Monitor -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">⧉</span> WebMesh
+            </div>
+            <div id="connection-status" class="status-badge offline">
+                <span class="status-dot"></span>
+                <span class="status-text">Disconnected</span>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- Screen 1: Setup Room & Username -->
+            <section id="setup-screen" class="screen active">
+                <div class="card glass">
+                    <form id="setup-form">
+                        <div class="input-group">
+                            <label for="alias-input">Local Alias</label>
+                            <input type="text" id="alias-input" placeholder="e.g. Alice" required maxlength="15"
+                                autocomplete="off">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="room-input">Room Code</label>
+                            <div class="room-input-container">
+                                <input type="text" id="room-input" placeholder="Enter or generate code" required
+                                    maxlength="30" autocomplete="off">
+                                <button type="button" id="generate-room-btn" class="btn secondary-btn"
+                                    title="Generate random room code">Generate</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="join-btn" class="btn primary-btn">Secure Connect</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Screen 2: Active Chat Log -->
+            <section id="chat-screen" class="screen">
+                <div class="chat-layout glass">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="peer-info">
+                            <div class="peer-avatar">👥</div>
+                            <div>
+                                <h3 id="peer-alias-display">Connecting...</h3>
+                                <p class="chat-room-badge">Room: <span id="active-room-display"></span></p>
+                            </div>
+                        </div>
+
+                        <!-- SAS Key Verification Widget -->
+                        <div id="sas-widget" class="sas-container hidden">
+                            <span class="sas-label">E2E Verification Code:</span>
+                            <span id="sas-value" class="sas-code">---</span>
+                        </div>
+
+                        <button id="leave-btn" class="btn danger-btn">Disconnect</button>
+                    </div>
+
+                    <!-- Conversation Window -->
+                    <div id="messages-container" class="messages-log">
+                        <div class="system-message">
+                            Waiting for peer to join this room... Send them the Room Code to connect.
+                        </div>
+                    </div>
+
+                    <!-- Message Typing Bar -->
+                    <form id="chat-form" class="chat-input-bar">
+                        <input type="text" id="message-input" placeholder="Type a secure message..." required
+                            autocomplete="off" disabled>
+                        <button type="submit" id="send-btn" class="btn primary-btn" disabled>Send</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modular Script Orchestrator -->
+    <script type="module" src="./src/js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "p2p-chat-client",
+  "version": "1.0.0",
+  "description": "Vanilla JavaScript WebRTC Encrypted Chat Client",
+  "scripts": {
+    "start": "echo 'Serve client/ directory with any static server or Docker Nginx.'"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
